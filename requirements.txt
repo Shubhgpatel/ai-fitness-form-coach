@@ -1,0 +1,8 @@
+mediapipe==0.10.14
+opencv-python==4.10.0.84
+numpy==1.26.4
+streamlit==1.36.0
+pandas==2.2.2
+matplotlib==3.9.0
+PyYAML==6.0.1
+pyttsx3==2.90

@@ -1,0 +1,89 @@
+# AI Fitness Form Coach — single source of truth for thresholds & settings.
+# All numbers come from SRS §3.3, §3.4, §3.5, §3.6, §4.1.
+
+pose:
+  min_detection_confidence: 0.7   # FR-01.1
+  min_tracking_confidence: 0.5    # FR-01.1
+  model_complexity: 1             # 0=lite, 1=full, 2=heavy
+  visibility_threshold: 0.5       # FR-01.3, FR-02.1
+
+angle:
+  smoothing_window: 5             # FR-02.2 — rolling average frames
+
+squat:
+  depth:
+    bottom_max: 90                # knee angle <= 90 = good depth
+    descent_min: 60               # knee angle floor
+  back:
+    min_angle: 150                # shoulder-hip-knee must stay > 150
+  knee_cave:
+    max_deviation_deg: 15         # +/-15 deg from hip-ankle axis
+  knee_overshoot:
+    max_past_toe_ratio: 0.20      # knee no more than 20% past toe
+
+pushup:
+  elbow:
+    bottom_max: 90
+    bottom_min: 70
+    extension_min: 155
+  body:
+    min_angle: 160
+    max_angle: 180
+  shoulder_flare:
+    min_angle: 40
+    max_angle: 60
+    enabled: false
+
+rep_counter:
+  hysteresis_deg: 10
+  squat:
+    standing_min: 160
+    descending_max: 150
+    bottom_max: 90
+    ascending_min: 100
+    standing_again_min: 160
+  pushup:
+    up_min: 155
+    descending_max: 140
+    down_max: 90
+    ascending_min: 100
+    up_again_min: 155
+
+feedback:
+  display_min_seconds: 1.5
+  audio_enabled: false
+  priorities:
+    back_round: 1
+    hip_sag: 2
+    body_pike: 2
+    shallow_depth: 3
+    knee_cave: 4
+    knee_overshoot: 4
+    no_extension: 5
+    shoulder_flare: 5
+  messages:
+    back_round: "Keep your chest up - back is rounding"
+    hip_sag: "Engage your core - hips are sagging"
+    body_pike: "Lower your hips - too high"
+    shallow_depth_squat: "Go lower - aim for thighs parallel"
+    shallow_depth_pushup: "Go lower - chest closer to ground"
+    knee_cave: "Push your knees outward"
+    knee_overshoot: "Knees too far past toes"
+    no_extension: "Fully extend arms at top"
+    shoulder_flare: "Tuck elbows closer to body"
+    good_form: "Good form!"
+
+ui:
+  target_fps: 15
+  hud_font_scale: 0.7
+  hud_thickness: 2
+  landmark_radius: 5
+  color_good: [0, 255, 0]
+  color_warn: [0, 255, 255]
+  color_bad: [0, 0, 255]
+  color_hud_bg: [0, 0, 0]
+  color_hud_text: [255, 255, 255]
+
+session:
+  log_dir: "logs"
+  csv_columns: ["timestamp", "exercise", "rep_number", "primary_angle", "violations", "accuracy"]

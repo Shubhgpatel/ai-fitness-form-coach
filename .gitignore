@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Project artifacts
+logs/*.csv
+!logs/.gitkeep
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# OS
+Thumbs.db
